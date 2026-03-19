@@ -8,7 +8,9 @@ class Rol extends Model
 {
     protected $table = 'roles';
 
-    protected $fillable = ['nombre'];
+    public $timestamps = false;
+
+    protected $fillable = ['id', 'nombre'];
 
     public function usuarios()
     {

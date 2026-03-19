@@ -15,7 +15,19 @@ class RolController extends Controller
 
     public function store(Request $request)
     {
-        return Rol::create($request->all());
+        try {
+            // Validamos que el nombre llegue y no sea nulo
+            $request->validate([
+                'nombre' => 'required|string|max:255',
+            ]);
+
+            $rol = Rol::create($request->all());
+            return response()->json($rol, 201);
+
+        } catch (\Exception $e) {
+            // Esto te devolverá el error real en lugar de un 500 vacío
+            return response()->json(['error' => $e->getMessage()], 400);
+        }
     }
 
     public function show($id)
